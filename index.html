@@ -35,6 +35,17 @@
         padding: 0;
       }
 
+      /* Color scheme. */
+
+      :root {
+        --color-bg: #1b4965;
+        --color-bg-alt: #14364a;
+        --color-bg-release: #173c53;
+        --color-text: #fefefe;
+        --color-text-muted: #94a3ac;
+        --color-link: #f8bdc4;
+      }
+
       /* Content */
 
       html {
@@ -45,9 +56,8 @@
 
         line-height: 1.5;
 
-        /* Color scheme. */
-        background: #1b4965;
-        color: #fefefe;
+        background: var(--color-bg);
+        color: var(--color-text);
       }
 
       main {
@@ -74,7 +84,7 @@
 
       a {
         outline: none;
-        color: #f8bdc4;
+        color: var(--color-link);
         transition: color .2s;
         text-decoration: none;
       }
@@ -97,7 +107,7 @@
       [role=alert] {
         padding: 1rem;
         text-align: center;
-        background: #14364a;
+        background: var(--color-bg-alt);
       }
 
 
@@ -109,28 +119,58 @@
       }
 
       .release {
-        background: #173c53;
+        background: var(--color-bg-release);
         border-bottom: 1px solid rgba(0,0,0,.125);
 
         transition: .2s background;
-        color: #fefefe;
+        color: var(--color-text);
 
         display: flex;
         justify-content: space-between;
+        align-items: center;
         padding: 0.5rem;
       }
       .release:hover, .release:focus {
-        background: #14364a;
+        background: var(--color-bg-alt);
       }
       .release time {
         font-size: 0.8em;
-        color: #94a3ac;
+        color: var(--color-text-muted);
       }
 
       @media (min-width: 40rem) {
         .releases {
           columns: 2;
         }
+      }
+
+      .badge {
+        --badge-bg: var(--color-bg);
+        --badge-fg: var(--color-text);
+        --badge-border: var(--color-text);
+
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        width: fit-content;
+        max-width: 100%;
+        padding: 0.2rem 0.6rem;
+        border: 1px solid var(--badge-border);
+        border-radius: 999px;
+        background-color: var(--badge-bg);
+        color: var(--badge-fg);
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+
+      .badge--stable {
+        font-weight: 1000;
+      }
+      .badge--prerelease {
+        --badge-bg: var(--color-bg-release);
+        --badge-fg: var(--color-text-muted);
       }
     </style>
   </head>
@@ -140,7 +180,7 @@
 
       <section>
         <p>
-          <em>xkbcommon</em> is a library implementing the 
+          <em>xkbcommon</em> is a library implementing the
           <a href="doc/current/xkb-intro.html"><abbr title="X Keyboard Extension">XKB</abbr></a>
           specification for handling keyboard descriptions,
           including loading them from disk, parsing them and handling their state.
@@ -196,10 +236,26 @@
             Please take a look at <a href="doc/current/">our documentation</a>
             to find out more:
           </p>
-          <p><a href="doc/current/xkb-intro.html">Introduction to <abbr title="X Keyboard Extension">XKB</abbr></a></p>
-          <p><a href="doc/current/md_doc_2quick-guide.html">Quick start with libxkbcommon</a></p>
-          <p><a href="doc/current/keymap-text-format-v1-v2.html">XKB text format</a></p>
-          <p><a href="doc/current/faq.html"><abbr title="Frequently Asked Questions">FAQ</abbr></a></p>
+          <p>
+            <a href="doc/current/xkb-intro.html">
+              Introduction to <abbr title="X Keyboard Extension">XKB</abbr>
+            </a>
+          </p>
+          <p>
+            <a href="doc/current/md_doc_2quick-guide.html">
+              Quick start with <em>xkbcommon</em>
+            </a>
+          </p>
+          <p>
+            <a href="doc/current/keymap-text-format-v1-v2.html"><
+              abbr title="X Keyboard Extension">XKB</abbr> text format
+            </a>
+          </p>
+          <p>
+            <a href="doc/current/faq.html">
+              <abbr title="Frequently Asked Questions">FAQ</abbr>
+            </a>
+          </p>
         </div>
       </section>
 
@@ -214,7 +270,7 @@
         </p>
 
         <p role="alert">
-          Our latest API- and ABI-stable release is 1.13.2
+          Our latest API- and ABI-stable release is <strong>1.13.3</strong>
           (<a href="doc/current/release-notes.html">release notes</a>)
         </p>
 
@@ -227,6 +283,7 @@
           <li>
             <a href="https://lore.freedesktop.org/wayland-devel/2506a0e0-6e81-4934-9586-5859a32c7378@wismill.eu/" class="release">
               1.14.0-beta2
+              <span class="badge badge--prerelease" title="Latest pre-release">pre-release</span>
               <time datetime="2026-09-10">September 10, 2026</time>
             </a>
           </li>
@@ -234,6 +291,13 @@
             <a href="https://lore.freedesktop.org/wayland-devel/20087c4e-33b7-42d5-a447-687319c3a578@wismill.eu/" class="release">
               1.14.0-beta1
               <time datetime="2026-07-22">July 22, 2026</time>
+            </a>
+          </li>
+          <li>
+            <a href="https://lore.freedesktop.org/wayland-devel/8ac16ec3-1685-47ed-8031-155af865ce2b@wismill.eu/" class="release">
+              1.13.3
+              <span class="badge badge--stable" title="Latest stable release">stable</span>
+              <time datetime="2026-12-07">December 7, 2026</time>
             </a>
           </li>
           <li>
@@ -550,7 +614,7 @@
       <section>
         <h2>Contact</h2>
 
-        <em>xkbcommon</em> is maintained by Ran Benita (ran@unusedvar.com) and Pierre Le Marre (AKA Wismill).
+        <em>xkbcommon</em> is maintained by Pierre Le Marre (AKA Wismill) and Ran Benita (ran@unusedvar.com).
       </section>
     </main>
   </body>
